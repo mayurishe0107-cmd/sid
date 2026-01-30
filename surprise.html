@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Magical Surprise 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  width:100vw;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at center,#330033,#000);
+  overflow:hidden;
+  font-family:'Pacifico',cursive;
+}
+
+/* Text */
+h1{
+  color:#ff66ff;
+  font-size:3rem;
+  text-align:center;
+  text-shadow:0 0 15px #ff99ff,0 0 30px #ff66ff,0 0 50px #ff33cc;
+  animation:glowPulse 2s infinite, scalePulse 2s infinite;
+  position:relative; z-index:2;
+}
+
+/* Animations */
+@keyframes glowPulse{
+  0%,100%{text-shadow:0 0 15px #ff99ff,0 0 30px #ff66ff,0 0 50px #ff33cc;}
+  50%{text-shadow:0 0 25px #ff99ff,0 0 50px #ff66ff,0 0 75px #ff33cc;}
+}
+@keyframes scalePulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* Big Heart */
+.bigHeart{
+  position:absolute;
+  width:120px; height:120px;
+  background:#ff4da6;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%) rotate(-45deg);
+  border-radius:50% 50% 50% 50%;
+  animation:beat 1s infinite;
+  z-index:1;
+}
+.bigHeart::before,.bigHeart::after{
+  content:'';
+  position:absolute; width:120px; height:120px; background:#ff4da6; border-radius:50%;
+}
+.bigHeart::before{top:-60px; left:0;}
+.bigHeart::after{top:0; left:60px;}
+@keyframes beat{
+  0%,100%{transform:translate(-50%,-50%) scale(1) rotate(-45deg);}
+  50%{transform:translate(-50%,-50%) scale(1.2) rotate(-45deg);}
+}
+
+/* Floating hearts and sparkles */
+.heart, .sparkle{
+  position:absolute; pointer-events:none; z-index:9999;
+}
+.heart{font-size:20px; color:#ff99ff; animation:floatHeart 2s linear infinite;}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(0.5); opacity:0;}
+  50%{transform:translateY(-80px) scale(1); opacity:1;}
+  100%{transform:translateY(-160px) scale(0.5); opacity:0;}
+}
+.sparkle{width:5px; height:5px; background:white; border-radius:50%; opacity:0.8; animation:twinkle 1.5s infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2; transform:scale(1);}50%{opacity:1; transform:scale(1.5);}}
+</style>
+</head>
+
+<body>
+<div class="bigHeart"></div>
+<h1>I love you Diduu ❤️</h1>
+
+<script>
+// Floating hearts
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*90+"vw";
+  h.style.top=Math.random()*90+"vh";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3000);
+},300);
+
+// Sparkles
+setInterval(()=>{
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  s.style.width=(2+Math.random()*4)+"px";
+  s.style.height=s.style.width;
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1500);
+},200);
+</script>
+</body>
+</html>
